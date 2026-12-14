@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   NextPixel Fit — identidad visual de NextPixel (logo, fuentes,
+   estilo neón y tarjetas) en tonos verdes, implementada con Tailwind.
+   ========================================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-np-bg font-sans text-[1.08rem] text-np-white antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-[0.01em];
+  }
+}
+
+/* Clases reutilizables con @apply para no repetir utilidades en el JSX */
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  /* Secciones */
+  .section {
+    @apply py-12 sm:py-16;
+  }
+  .section-alt {
+    @apply border-y border-np-border bg-np-bg-alt;
+  }
+  .section-head {
+    @apply mb-8;
+  }
+  .section-head h1,
+  .section-head h2 {
+    @apply mb-1.5 text-[clamp(1.5rem,3vw,2rem)];
+  }
+  .section-head p {
+    @apply text-np-muted;
+  }
+
+  /* Paneles (equivalente a .panel-card de NextPixel) */
+  .panel {
+    @apply rounded-np border border-np-border bg-np-surface p-6;
+  }
+
+  /* Botones */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 font-semibold tracking-[0.02em] transition
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-np-primary/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-lg {
+    @apply px-5 py-2.5 text-lg;
+  }
+  .btn-sm {
+    @apply px-3 py-1 text-sm;
+  }
+  .btn-primary {
+    @apply border border-np-primary bg-np-primary font-bold text-np-bg hover:border-np-primary-dark hover:bg-np-primary-dark;
+  }
+  .btn-light {
+    @apply border border-white/80 text-white hover:bg-white hover:text-np-bg;
+  }
+  .btn-secondary {
+    @apply border border-np-border text-np-muted hover:border-np-accent hover:bg-np-surface-alt hover:text-white;
+  }
+  .btn-danger {
+    @apply border border-red-500/70 text-red-400 hover:bg-red-600 hover:text-white;
+  }
+
+  /* Píldoras de filtro y badges */
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold transition
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-np-primary/40;
+  }
+  .pill-active {
+    @apply border-np-primary bg-np-primary text-np-bg;
+  }
+  .pill-idle {
+    @apply border-np-border text-np-muted hover:border-np-accent hover:bg-np-surface-alt hover:text-white;
+  }
+  .badge-count {
+    @apply rounded bg-black/60 px-1.5 text-xs text-white;
+  }
+  .badge-accent {
+    @apply rounded-md bg-np-accent px-2 py-0.5 text-xs font-bold tracking-[0.04em] text-np-bg;
+  }
+
+  /* Formularios */
+  .form-label {
+    @apply mb-1.5 block font-semibold;
+  }
+  .form-input {
+    @apply w-full rounded-md border border-np-border bg-np-bg-alt px-3 py-2 text-np-white placeholder:text-np-muted/70
+      focus:border-np-primary focus:outline-none focus:ring-4 focus:ring-np-primary/30;
+  }
+  .form-error {
+    @apply mt-1 text-sm text-red-400;
+  }
+  .alert-ok {
+    @apply flex flex-wrap items-center gap-3 rounded-md border border-np-cyan/40 bg-np-cyan/10 px-4 py-2.5 text-np-white;
+  }
+
+  /* Navegación */
+  .nav-link {
+    @apply rounded-md px-3 py-2 font-semibold text-np-muted transition hover:text-white;
+  }
+  .nav-link-active {
+    @apply text-white;
+  }
+
+  /* Tarjeta de producto (equivalente a .game-card) */
+  .product-card {
+    @apply flex h-full flex-col overflow-hidden rounded-np border border-np-border bg-np-surface transition duration-200
+      hover:-translate-y-1 hover:border-np-accent/50 hover:shadow-glow;
+  }
+  .product-price {
+    @apply font-display text-xl font-bold text-np-white;
+  }
+
+  /* Datos tipo "definición" (como en el bloque de contacto de NextPixel) */
+  .dato-titulo {
+    @apply text-sm font-bold uppercase tracking-[0.06em] text-np-cyan;
+  }
+  .dato-valor {
+    @apply mb-3 text-np-muted;
+  }
+}

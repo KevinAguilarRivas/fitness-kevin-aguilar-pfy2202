@@ -1,0 +1,205 @@
+// Datos del backend mock. El frontend los obtiene por REST o GraphQL, nunca directo desde aquí.
+
+// Entrenamientos (API REST). Duración en minutos
+export const ENTRENAMIENTOS = [
+  {
+    id: 'hiit-express',
+    titulo: 'HIIT Express',
+    categoria: 'Cardio',
+    duracion: 20,
+    nivel: 'Intermedio',
+    icono: '🔥',
+    descripcion: 'Intervalos de alta intensidad para quemar calorías en poco tiempo, solo con una colchoneta.',
+  },
+  {
+    id: 'running-intervalos',
+    titulo: 'Running por intervalos',
+    categoria: 'Cardio',
+    duracion: 35,
+    nivel: 'Intermedio',
+    icono: '🏃',
+    descripcion: 'Alterna ritmos rápidos y suaves para mejorar tu resistencia y velocidad.',
+  },
+  {
+    id: 'cuerda-saltar',
+    titulo: 'Saltar la cuerda',
+    categoria: 'Cardio',
+    duracion: 15,
+    nivel: 'Principiante',
+    icono: '👟',
+    descripcion: 'Rutina corta para trabajar coordinación, pantorrillas y capacidad cardiovascular.',
+  },
+  {
+    id: 'fuerza-tren-superior',
+    titulo: 'Fuerza tren superior',
+    categoria: 'Fuerza',
+    duracion: 45,
+    nivel: 'Intermedio',
+    icono: '🏋️',
+    descripcion: 'Pecho, espalda, hombros y brazos con ejercicios básicos de empuje y tracción.',
+  },
+  {
+    id: 'piernas-gluteos',
+    titulo: 'Piernas y glúteos',
+    categoria: 'Fuerza',
+    duracion: 50,
+    nivel: 'Avanzado',
+    icono: '🦵',
+    descripcion: 'Sesión intensa de tren inferior con sentadillas, peso muerto y zancadas.',
+  },
+  {
+    id: 'core-abdominales',
+    titulo: 'Core y abdominales',
+    categoria: 'Fuerza',
+    duracion: 25,
+    nivel: 'Principiante',
+    icono: '💪',
+    descripcion: 'Fortalece la zona media para mejorar la postura y proteger la espalda.',
+  },
+  {
+    id: 'yoga-flexibilidad',
+    titulo: 'Yoga para flexibilidad',
+    categoria: 'Flexibilidad',
+    duracion: 40,
+    nivel: 'Principiante',
+    icono: '🧘',
+    descripcion: 'Secuencia de posturas guiadas para ganar movilidad y relajar el cuerpo.',
+  },
+  {
+    id: 'estiramiento-completo',
+    titulo: 'Estiramiento completo',
+    categoria: 'Flexibilidad',
+    duracion: 15,
+    nivel: 'Principiante',
+    icono: '🤸',
+    descripcion: 'Ideal para terminar el día o recuperarte después de una sesión exigente.',
+  },
+  {
+    id: 'circuito-funcional',
+    titulo: 'Circuito funcional',
+    categoria: 'Funcional',
+    duracion: 30,
+    nivel: 'Avanzado',
+    icono: '⚡',
+    descripcion: 'Estaciones de ejercicios que combinan fuerza, equilibrio y potencia.',
+  },
+];
+
+// Crea un ejercicio a partir de sus datos
+const ejercicio = (nombre, musculo, series, repeticiones, descanso) => ({
+  nombre,
+  musculo,
+  series,
+  repeticiones,
+  descanso,
+});
+
+// Detalle de cada entrenamiento (API GraphQL). Descanso en segundos
+export const DETALLES = [
+  {
+    entrenamientoId: 'hiit-express',
+    caloriasQuemadas: 260,
+    equipamiento: ['Colchoneta'],
+    consejo: 'Calienta 5 minutos antes de comenzar y cuida el aterrizaje en los saltos.',
+    ejercicios: [
+      ejercicio('Jumping jacks', 'Cuerpo completo', 4, '30 segundos', 15),
+      ejercicio('Burpees', 'Cuerpo completo', 4, '10', 30),
+      ejercicio('Escaladores', 'Core', 4, '30 segundos', 15),
+      ejercicio('Sentadillas con salto', 'Piernas', 4, '12', 30),
+    ],
+  },
+  {
+    entrenamientoId: 'running-intervalos',
+    caloriasQuemadas: 390,
+    equipamiento: ['Zapatillas de running'],
+    consejo: 'En el tramo suave deberías poder hablar sin quedarte sin aire.',
+    ejercicios: [
+      ejercicio('Trote de calentamiento', 'Piernas', 1, '5 minutos', 0),
+      ejercicio('Carrera rápida', 'Piernas', 8, '1 minuto', 90),
+      ejercicio('Vuelta a la calma', 'Piernas', 1, '5 minutos', 0),
+    ],
+  },
+  {
+    entrenamientoId: 'cuerda-saltar',
+    caloriasQuemadas: 180,
+    equipamiento: ['Cuerda'],
+    consejo: 'Gira la cuerda con las muñecas, no con los brazos.',
+    ejercicios: [
+      ejercicio('Salto básico', 'Pantorrillas', 5, '1 minuto', 30),
+      ejercicio('Salto alternado', 'Pantorrillas', 4, '45 segundos', 30),
+      ejercicio('Salto con rodillas altas', 'Core', 3, '20 segundos', 40),
+    ],
+  },
+  {
+    entrenamientoId: 'fuerza-tren-superior',
+    caloriasQuemadas: 320,
+    equipamiento: ['Mancuernas', 'Banco', 'Barra de dominadas'],
+    consejo: 'Elige un peso que te permita terminar la última repetición con buena técnica.',
+    ejercicios: [
+      ejercicio('Press de banca con mancuernas', 'Pecho', 4, '10', 90),
+      ejercicio('Dominadas', 'Espalda', 4, '8', 120),
+      ejercicio('Press militar', 'Hombros', 3, '12', 90),
+      ejercicio('Curl de bíceps', 'Brazos', 3, '12', 60),
+      ejercicio('Fondos en banco', 'Brazos', 3, '15', 60),
+    ],
+  },
+  {
+    entrenamientoId: 'piernas-gluteos',
+    caloriasQuemadas: 420,
+    equipamiento: ['Barra', 'Discos', 'Mancuernas'],
+    consejo: 'Mantén la espalda recta y baja de forma controlada.',
+    ejercicios: [
+      ejercicio('Sentadilla con barra', 'Cuádriceps', 4, '10', 120),
+      ejercicio('Peso muerto rumano', 'Isquiotibiales', 4, '10', 120),
+      ejercicio('Zancadas', 'Glúteos', 3, '12 por pierna', 90),
+      ejercicio('Hip thrust', 'Glúteos', 4, '12', 90),
+    ],
+  },
+  {
+    entrenamientoId: 'core-abdominales',
+    caloriasQuemadas: 150,
+    equipamiento: ['Colchoneta'],
+    consejo: 'Contrae el abdomen y no tires del cuello con las manos.',
+    ejercicios: [
+      ejercicio('Plancha frontal', 'Core', 3, '40 segundos', 30),
+      ejercicio('Crunch', 'Abdomen', 3, '20', 30),
+      ejercicio('Giros rusos', 'Oblicuos', 3, '20', 30),
+      ejercicio('Elevación de piernas', 'Abdomen bajo', 3, '15', 45),
+    ],
+  },
+  {
+    entrenamientoId: 'yoga-flexibilidad',
+    caloriasQuemadas: 140,
+    equipamiento: ['Mat de yoga'],
+    consejo: 'Respira por la nariz y no fuerces las posturas.',
+    ejercicios: [
+      ejercicio('Saludo al sol', 'Cuerpo completo', 5, '1 secuencia', 15),
+      ejercicio('Perro boca abajo', 'Espalda', 3, '45 segundos', 15),
+      ejercicio('Guerrero II', 'Piernas', 2, '40 segundos por lado', 15),
+      ejercicio('Postura del niño', 'Espalda', 2, '1 minuto', 0),
+    ],
+  },
+  {
+    entrenamientoId: 'estiramiento-completo',
+    caloriasQuemadas: 50,
+    equipamiento: [],
+    consejo: 'Mantén cada estiramiento sin rebotar y sin sentir dolor.',
+    ejercicios: [
+      ejercicio('Estiramiento de isquiotibiales', 'Piernas', 2, '30 segundos por lado', 10),
+      ejercicio('Estiramiento de cuádriceps', 'Piernas', 2, '30 segundos por lado', 10),
+      ejercicio('Apertura de pecho', 'Pecho', 2, '30 segundos', 10),
+    ],
+  },
+  {
+    entrenamientoId: 'circuito-funcional',
+    caloriasQuemadas: 340,
+    equipamiento: ['Kettlebell', 'Cajón', 'Balón medicinal'],
+    consejo: 'Completa todas las estaciones antes de descansar.',
+    ejercicios: [
+      ejercicio('Kettlebell swing', 'Glúteos', 4, '15', 20),
+      ejercicio('Salto al cajón', 'Piernas', 4, '10', 20),
+      ejercicio('Lanzamiento de balón', 'Core', 4, '12', 20),
+      ejercicio('Flexiones', 'Pecho', 4, '12', 60),
+    ],
+  },
+];
